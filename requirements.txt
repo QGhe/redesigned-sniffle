@@ -1,0 +1,6 @@
+numpy
+opencv-python
+trimesh
+imageio
+Pillow
+PyYAML

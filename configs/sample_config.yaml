@@ -1,0 +1,29 @@
+dataset_root: data/liujing_0000
+output_root: output/stage1_debug
+mesh_path: data/liujing_0000/mesh/head.obj
+reference_render_dir: data/liujing_0000/debug/reference_render
+diffuse_glob: data/liujing_0000/textures/diffuse_uv/diffuse.100*.png
+camera_dir: data/liujing_0000/cameras/cam_res
+camera_mat_dir: data/liujing_0000/cameras/cam_res_mat
+render_config_dir: data/liujing_0000/cameras/render_configs
+calibration_dir: data/liujing_0000/cameras/calib_res
+calibration_deaf_dir: data/liujing_0000/cameras/calib_res_deaf
+svoboda_dir: data/liujing_0000/cameras/svoboda/0
+calib_ball_config_path: data/liujing_0000/metadata/calib_ball_config.yaml
+specular_hdr_dir: data/liujing_0000/images/specular_hdr
+reference_jpg_dir: data/liujing_0000/images/reference_jpg
+manifest_path: data/liujing_0000/metadata/dataset_manifest.yaml
+
+camera_source: disney_cam_res_mat
+camera_convention: world_to_camera
+mesh_scale_to_camera: 1.0
+image_preference: reference_jpg
+linear_input: true
+use_undistort: false
+max_debug_vertices: 15000
+overlay_point_radius: 2
+overlay_point_color_bgr: [0, 255, 0]
+front_face_cull: true
+front_face_min_dot: 0.15
+mesh_rotation_xyz_deg: [0.0, 0.0, 0.0]
+mesh_translation_xyz: [0.0, 0.0, 0.0]
