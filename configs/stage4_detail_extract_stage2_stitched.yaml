@@ -1,0 +1,33 @@
+output_root: output/stage4_from_stage2_stitched
+
+input_uv_baked_path: output/stage2_stitched_hdr4096/uv_stage2_stitched_raw.png
+input_uv_baked_raw_path: output/stage2_stitched_hdr4096/uv_stage2_stitched.png
+geometry_mask_path: output/stage2_stitched_hdr4096/uv_geometry_mask.png
+coverage_path: output/stage2_stitched_hdr4096/uv_coverage_count.png
+enhancement_mask_path: data/liujing_0000/textures/uv_helpers/roiMask.png
+
+detail_mode: local_contrast
+compare_modes:
+  - gaussian_highpass
+  - unsharp
+blur_sigma: 10.0
+detail_strength: 1.40
+normalize_percentile_low: 2.0
+normalize_percentile_high: 98.5
+pre_blur_sigma: 0.2
+pre_median_ksize: 0
+pre_bilateral_d: 0
+pre_bilateral_sigma_color: 0.0
+pre_bilateral_sigma_space: 0.0
+post_median_ksize: 3
+detail_clip_percentile: 95.0
+detail_tanh_gain: 1.2
+spot_median_ksize: 3
+spot_threshold_percentile: 88.0
+spot_threshold_scale: 1.05
+spot_suppression_strength: 0.25
+enhancement_mask_blur_sigma: 6.0
+edge_softness_px: 12.0
+coverage_gamma: 0.45
+detail_weight_floor: 0.28
+output_16bit: true

@@ -1,0 +1,47 @@
+output_root: output/stage5_initial_inspect
+
+base_uv_path: data/liujing_0000/textures/diffuse_uv/diffuse.1001.png
+color_reference_path: data/liujing_0000/textures/diffuse_uv/diffuse.1001.png
+detail_map_path: output/stage4_detail_extract/uv_spec_detail_centered.png
+geometry_mask_path: output/stage4_detail_extract/uv_geometry_mask.png
+coverage_path: output/stage4_detail_extract/uv_coverage_reference.png
+enhancement_mask_path: data/liujing_0000/textures/uv_helpers/roiMask.png
+uv_mask_path: data/liujing_0000/textures/uv_helpers/uvmask.png
+baking_mask_path: data/liujing_0000/textures/uv_helpers/baking_mask.png
+
+blend_mode: channel_packed
+primary_profile: initial_inspect
+detail_map_encoding: centered
+precolor_detail_strength: 0.20
+precolor_detail_signal_limit: 1.00
+enhancement_mask_blur_sigma: 8.0
+edge_softness_px: 18.0
+coverage_gamma: 0.5
+detail_weight_floor: 0.20
+hybrid_smooth_amount: 0.0
+hybrid_smooth_d: 0
+hybrid_smooth_sigma_color: 0.0
+hybrid_smooth_sigma_space: 0.0
+color_match_strength: 0.0
+color_match_blur_sigma: 15.0
+fill_reference_mix: 0.0
+fill_reference_blur_sigma: 15.0
+final_detail_strength: 0.0
+final_detail_signal_limit: 1.0
+skin_expand_px: 96
+dark_feature_luma_threshold: 0.16
+dark_feature_saturation_threshold: 0.30
+dark_feature_blur_sigma: 3.0
+fill_weight_scale: 1.0
+output_16bit: true
+
+candidate_profiles:
+  - name: initial_inspect
+    blend_mode: channel_packed
+    precolor_detail_strength: 0.20
+    precolor_detail_signal_limit: 1.00
+    color_match_strength: 0.0
+    fill_reference_mix: 0.0
+    fill_weight_scale: 1.0
+    final_detail_strength: 0.0
+    hybrid_smooth_amount: 0.0

@@ -1,0 +1,21 @@
+output_root: output/refine_skap_diffuse
+diffuse_path: liujing_diffuse/output/0000/Head/textures/diffuse.1001.png
+stitched_path: output/stage2_stitched_hdr4096/uv_stage2_stitched_raw.png
+id_mask_path: liujing_diffuse/ID_mask.png
+
+black_threshold: 0.02
+color_match_blur_sigma: 19.0
+color_match_strength: 1.0
+guide_blur_sigma: 22.0
+guide_clip_percentile: 96.0
+guide_tanh_gain: 1.5
+positive_scale: 0.22
+negative_scale: 0.62
+guidance_smooth_sigma: 1.2
+guide_strength: 0.135
+lip_guide_strength: 0.040
+lip_region_scale: 0.30
+dark_luma_threshold: 0.22
+stitched_luma_threshold: 0.06
+valid_edge_softness_px: 42.0
+region_gamma: 1.0

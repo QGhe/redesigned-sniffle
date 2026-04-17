@@ -1,0 +1,24 @@
+input_root: output/stage2_single_camera_hdr4096
+output_root: output/stage2_stitched_hdr4096_specfix
+camera_image_stems:
+  - 364056001174_IMG
+  - 573056001168_IMG
+  - 364056001218_IMG
+  - 364056001203_IMG
+  - 424056000012_IMG
+  - 364056001084_IMG
+
+blend_mode: weighted
+viewdot_power: 1.2
+detail_blur_sigma: 9.0
+detail_boost: 1.10
+highlight_boost: 0.15
+highlight_penalty: 1.25
+highlight_penalty_threshold: 0.82
+highlight_compress_enable: true
+highlight_compress_threshold: 0.78
+highlight_compress_knee_strength: 0.80
+highlight_detail_restore: 0.85
+score_blur_sigma: 1.5
+fill_holes: true
+inpaint_radius: 3.0

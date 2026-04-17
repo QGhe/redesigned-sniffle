@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
+import cv2
 import imageio.v3 as iio
 import numpy as np
 import yaml
@@ -26,7 +27,15 @@ def load_yaml(path: Path) -> dict[str, Any]:
 
 
 def load_image(path: Path) -> np.ndarray:
-    image = iio.imread(path)
+    suffix = path.suffix.lower()
+    if suffix in {".hdr", ".exr"}:
+        image = cv2.imread(str(path), cv2.IMREAD_UNCHANGED)
+        if image is None:
+            raise FileNotFoundError(f"Failed to read HDR image: {path}")
+        if image.ndim == 3:
+            image = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
+    else:
+        image = iio.imread(path)
     if image.ndim == 2:
         image = np.repeat(image[..., None], 3, axis=2)
     if image.ndim == 3 and image.shape[2] == 4:

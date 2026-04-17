@@ -1,0 +1,33 @@
+output_root: output/stage4_detail_extract
+
+input_uv_baked_path: output/stage3_multi_camera/uv_spec_baked_raw.png
+input_uv_baked_raw_path: output/stage3_multi_camera/uv_spec_baked.png
+geometry_mask_path: output/stage3_multi_camera/uv_geometry_mask.png
+coverage_path: output/stage3_multi_camera/uv_coverage.png
+enhancement_mask_path: data/liujing_0000/textures/uv_helpers/roiMask.png
+
+detail_mode: gaussian_highpass
+compare_modes:
+  - local_contrast
+  - unsharp
+blur_sigma: 12.0
+detail_strength: 0.95
+normalize_percentile_low: 3.0
+normalize_percentile_high: 96.0
+pre_blur_sigma: 0.6
+pre_median_ksize: 3
+pre_bilateral_d: 5
+pre_bilateral_sigma_color: 0.08
+pre_bilateral_sigma_space: 4.0
+post_median_ksize: 3
+detail_clip_percentile: 90.0
+detail_tanh_gain: 1.1
+spot_median_ksize: 5
+spot_threshold_percentile: 82.0
+spot_threshold_scale: 1.15
+spot_suppression_strength: 0.55
+enhancement_mask_blur_sigma: 10.0
+edge_softness_px: 18.0
+coverage_gamma: 0.5
+detail_weight_floor: 0.20
+output_16bit: true

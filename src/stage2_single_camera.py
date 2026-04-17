@@ -81,11 +81,17 @@ def main() -> None:
 
         sampled_rgb = sample_image_bilinear(image, projected_pixels, valid)
         baked_uint8 = (np.clip(sampled_rgb, 0.0, 1.0) * 255.0).round().astype(np.uint8)
+        baked_uint16 = None
+        if bool(config.get("output_16bit", True)):
+            baked_uint16 = (np.clip(sampled_rgb, 0.0, 1.0) * 65535.0).round().astype(np.uint16)
+        baked_hdr = sampled_rgb.astype(np.float32).copy()
         camera_output_root = ensure_output_dir(output_root / camera.image_path.stem)
         _save_stage2_outputs(
             output_root=camera_output_root,
             camera_name=camera.image_path.stem,
+            baked_hdr=baked_hdr,
             baked_uint8=baked_uint8,
+            baked_uint16=baked_uint16,
             uv_mask=raster.mask,
             valid_mask=valid,
             projected_pixels=projected_pixels,
@@ -191,7 +197,9 @@ def _load_requested_cameras(config: dict[str, object], project_root: Path):
 def _save_stage2_outputs(
     output_root: Path,
     camera_name: str,
+    baked_hdr: np.ndarray,
     baked_uint8: np.ndarray,
+    baked_uint16: np.ndarray | None,
     uv_mask: np.ndarray,
     valid_mask: np.ndarray,
     projected_pixels: np.ndarray,
@@ -201,6 +209,15 @@ def _save_stage2_outputs(
         str(output_root / "uv_spec_baked_single.png"),
         cv2.cvtColor(baked_uint8, cv2.COLOR_RGB2BGR),
     )
+    cv2.imwrite(
+        str(output_root / "uv_spec_baked_single.hdr"),
+        cv2.cvtColor(baked_hdr.astype(np.float32), cv2.COLOR_RGB2BGR),
+    )
+    if baked_uint16 is not None:
+        cv2.imwrite(
+            str(output_root / "uv_spec_baked_single_16bit.png"),
+            cv2.cvtColor(baked_uint16, cv2.COLOR_RGB2BGR),
+        )
     cv2.imwrite(
         str(output_root / "uv_valid_mask_single.png"),
         (valid_mask.astype(np.uint8) * 255),

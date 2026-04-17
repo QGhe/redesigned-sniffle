@@ -1,0 +1,31 @@
+dataset_root: data/liujing_0000
+output_root: output/stage2_single_camera_hdr4096
+mesh_path: data/liujing_0000/mesh/head.obj
+camera_dir: data/liujing_0000/cameras/cam_res
+camera_mat_dir: data/liujing_0000/cameras/cam_res_mat
+render_config_dir: data/liujing_0000/cameras/render_configs
+calibration_dir: data/liujing_0000/cameras/calib_res
+svoboda_dir: data/liujing_0000/cameras/svoboda/0
+calib_ball_config_path: data/liujing_0000/metadata/calib_ball_config.yaml
+specular_hdr_dir: data/liujing_0000/images/specular_hdr
+reference_jpg_dir: data/liujing_0000/images/reference_jpg
+
+camera_source: disney_cam_res_mat
+camera_convention: world_to_camera
+image_preference: specular_hdr
+camera_image_stems:
+  - 364056001174_IMG
+  - 573056001168_IMG
+  - 364056001218_IMG
+  - 364056001203_IMG
+  - 424056000012_IMG
+  - 364056001084_IMG
+
+uv_resolution: 4096
+mesh_scale_to_camera: 1.0
+use_undistort: false
+front_face_cull: true
+front_face_min_dot: 0.0
+mesh_rotation_xyz_deg: [0.0, 0.0, 0.0]
+mesh_translation_xyz: [0.0, 0.0, 0.0]
+output_16bit: true

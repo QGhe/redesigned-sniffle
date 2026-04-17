@@ -23,6 +23,11 @@ REQUIRED_IMAGE_BASENAMES = [
     "573056001168_IMG",
 ]
 
+OPTIONAL_STAGE3_IMAGE_BASENAMES = [
+    "424056000012_IMG",
+    "364056001084_IMG",
+]
+
 
 @dataclass(frozen=True)
 class CopyItem:
@@ -115,6 +120,10 @@ def build_copy_plan(source_root: Path, dataset_root: Path) -> list[CopyItem]:
         CopyItem(disney_root / "mask", dataset_root / "images" / "masks"),
         CopyItem(mesh_source, dataset_root / "mesh" / "head.obj"),
         CopyItem(legacy_mesh_source, dataset_root / "mesh" / "legacy_textures_0.obj", required=False),
+        CopyItem(source_root / "0000" / "textureComplete" / "uvmask.png", dataset_root / "textures" / "uv_helpers" / "uvmask.png", required=False),
+        CopyItem(source_root / "0000" / "textureComplete" / "baking_mask.png", dataset_root / "textures" / "uv_helpers" / "baking_mask.png", required=False),
+        CopyItem(source_root / "0000" / "textureComplete" / "roiMask.png", dataset_root / "textures" / "uv_helpers" / "roiMask.png", required=False),
+        CopyItem(source_root / "output" / "0000" / "Head" / "textures" / "medium_normal.png", dataset_root / "textures" / "uv_helpers" / "medium_normal.png", required=False),
     ]
 
     image_dir = disney_root / "img"
@@ -162,6 +171,40 @@ def build_copy_plan(source_root: Path, dataset_root: Path) -> list[CopyItem]:
             CopyItem(
                 render_dir / f"{image_base.replace('_IMG', '')}_blend.jpg",
                 dataset_root / "debug" / "reference_render" / f"{image_base}_blend.jpg",
+                required=False,
+            )
+        )
+
+    for image_base in REQUIRED_IMAGE_BASENAMES:
+        plan.append(
+            CopyItem(
+                disney_root / "mask" / "2Dmask" / f"{image_base.replace('_IMG', '')}_mask.png",
+                dataset_root / "images" / "per_image_masks" / f"{image_base}_mask.png",
+                required=False,
+            )
+        )
+
+    for image_base in OPTIONAL_STAGE3_IMAGE_BASENAMES:
+        hdr_name = f"{image_base}.hdr"
+        jpg_name = f"{image_base}.jpg"
+        plan.append(
+            CopyItem(
+                pick_dir / hdr_name,
+                dataset_root / "images" / "specular_hdr" / hdr_name,
+                required=False,
+            )
+        )
+        plan.append(
+            CopyItem(
+                pick_dir / jpg_name,
+                dataset_root / "images" / "reference_jpg" / jpg_name,
+                required=False,
+            )
+        )
+        plan.append(
+            CopyItem(
+                image_dir / "mask" / f"{image_base.replace('_IMG', '')}_mask.png",
+                dataset_root / "images" / "per_image_masks" / f"{image_base}_mask.png",
                 required=False,
             )
         )
@@ -276,8 +319,10 @@ def create_directory_structure(dataset_root: Path) -> None:
         dataset_root / "images" / "reference_jpg",
         dataset_root / "images" / "masks",
         dataset_root / "images" / "masks_selected",
+        dataset_root / "images" / "per_image_masks",
         dataset_root / "mesh",
         dataset_root / "textures" / "diffuse_uv",
+        dataset_root / "textures" / "uv_helpers",
         dataset_root / "metadata",
         dataset_root / "debug" / "reference_render",
     ]

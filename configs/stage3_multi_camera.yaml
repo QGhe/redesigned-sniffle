@@ -18,6 +18,8 @@ camera_image_stems:
   - 573056001168_IMG
   - 364056001218_IMG
   - 364056001203_IMG
+  - 424056000012_IMG
+  - 364056001084_IMG
 
 uv_resolution: 1024
 mesh_scale_to_camera: 1.0
@@ -27,15 +29,37 @@ front_face_min_dot: 0.0
 mesh_rotation_xyz_deg: [0.0, 0.0, 0.0]
 mesh_translation_xyz: [0.0, 0.0, 0.0]
 
-blend_mode: top2_blend
+blend_mode: weighted
 normal_view_power: 2.0
 visibility_epsilon: 24.0
 visibility_buffer_max_dim: 1536
 visibility_mode: triangle_zbuffer
+weight_blur_sigma: 2.5
+edge_weight_scale: 18.0
+edge_weight_power: 0.9
+low_view_y_threshold: 200.0
+lower_face_start: 0.7
+lower_face_end: 0.92
+low_view_boost: 1.45
+color_normalization: overlap_gain
+color_reference_camera: 364056001174_IMG
+color_gain_min: 0.85
+color_gain_max: 1.5
+hole_fill_mode: nearest_inpaint
+hole_fill_inpaint_radius: 3.0
+preview_exposure_match: true
+preview_stage2_dir: output/stage2_single_camera
+preview_target_mean: 0.62
+preview_gamma: 0.85
+preview_scale_min: 1.0
+preview_scale_max: 1.8
+diffuse_reference_path: ""
+diffuse_match_strength: 0.0
+diffuse_match_blur_sigma: 11.0
 
-uv_mask_path: liujing_diffuse/0000/textureComplete/uvmask.png
-baking_mask_path: liujing_diffuse/0000/textureComplete/baking_mask.png
-roi_mask_path: liujing_diffuse/0000/textureComplete/roiMask.png
+uv_mask_path: data/liujing_0000/textures/uv_helpers/uvmask.png
+baking_mask_path: data/liujing_0000/textures/uv_helpers/baking_mask.png
+roi_mask_path: data/liujing_0000/textures/uv_helpers/roiMask.png
 uv_mask_erode: 1
-medium_normal_path: liujing_diffuse/0000/textureComplete/medium_normal.png
-per_image_mask_dir: liujing_diffuse/0000/Disney/mask/2Dmask
+medium_normal_path: data/liujing_0000/textures/uv_helpers/medium_normal.png
+per_image_mask_dir: data/liujing_0000/images/per_image_masks

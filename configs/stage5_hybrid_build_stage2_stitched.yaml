@@ -1,0 +1,69 @@
+output_root: output/stage5_from_stage2_stitched
+
+base_uv_path: data/liujing_0000/textures/diffuse_uv/diffuse.1001.png
+color_reference_path: data/liujing_0000/textures/diffuse_uv/diffuse.1001.png
+detail_map_path: output/stage4_from_stage2_stitched/uv_spec_detail_centered.png
+geometry_mask_path: output/stage4_from_stage2_stitched/uv_geometry_mask.png
+coverage_path: output/stage4_from_stage2_stitched/uv_coverage_reference.png
+enhancement_mask_path: data/liujing_0000/textures/uv_helpers/roiMask.png
+uv_mask_path: data/liujing_0000/textures/uv_helpers/uvmask.png
+baking_mask_path: data/liujing_0000/textures/uv_helpers/baking_mask.png
+surface_reference_path: output/stage2_stitched_hdr4096/uv_stage2_stitched.png
+
+blend_mode: skap_blue_detail
+primary_profile: stage2_stitched_balanced
+detail_map_encoding: centered
+precolor_detail_strength: 0.30
+precolor_detail_signal_limit: 0.70
+enhancement_mask_blur_sigma: 6.0
+edge_softness_px: 16.0
+coverage_gamma: 0.45
+detail_weight_floor: 0.26
+hybrid_smooth_amount: 0.04
+hybrid_smooth_d: 5
+hybrid_smooth_sigma_color: 0.02
+hybrid_smooth_sigma_space: 4.0
+color_match_strength: 0.0
+color_match_blur_sigma: 15.0
+surface_reference_mix: 0.32
+surface_reference_blur_sigma: 17.0
+surface_reference_match_strength: 1.0
+fill_reference_mix: 0.06
+fill_reference_blur_sigma: 13.0
+final_detail_strength: 0.0
+final_detail_signal_limit: 0.25
+skin_expand_px: 72
+dark_feature_luma_threshold: 0.16
+dark_feature_saturation_threshold: 0.30
+dark_feature_blur_sigma: 2.0
+fill_weight_scale: 0.40
+output_16bit: true
+
+candidate_profiles:
+  - name: stage2_stitched_soft
+    blend_mode: skap_blue_detail
+    precolor_detail_strength: 0.22
+    precolor_detail_signal_limit: 0.56
+    color_match_strength: 0.0
+    surface_reference_mix: 0.22
+    hybrid_smooth_amount: 0.08
+    fill_reference_mix: 0.08
+    fill_weight_scale: 0.40
+  - name: stage2_stitched_balanced
+    blend_mode: skap_blue_detail
+    precolor_detail_strength: 0.30
+    precolor_detail_signal_limit: 0.70
+    color_match_strength: 0.0
+    surface_reference_mix: 0.32
+    hybrid_smooth_amount: 0.04
+    fill_reference_mix: 0.06
+    fill_weight_scale: 0.40
+  - name: stage2_stitched_strong
+    blend_mode: skap_blue_detail
+    precolor_detail_strength: 0.38
+    precolor_detail_signal_limit: 0.82
+    color_match_strength: 0.0
+    surface_reference_mix: 0.42
+    hybrid_smooth_amount: 0.02
+    fill_reference_mix: 0.05
+    fill_weight_scale: 0.42

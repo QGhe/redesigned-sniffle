@@ -1,0 +1,62 @@
+output_root: output/stage5_head_skap_from_multiview
+
+base_uv_path: data/liujing_0000/textures/diffuse_uv/diffuse.1001.png
+color_reference_path: data/liujing_0000/textures/diffuse_uv/diffuse.1001.png
+detail_map_path: output/stage4_detail_extract/uv_spec_detail_centered.png
+geometry_mask_path: output/stage4_detail_extract/uv_geometry_mask.png
+coverage_path: output/stage4_detail_extract/uv_coverage_reference.png
+enhancement_mask_path: data/liujing_0000/textures/uv_helpers/roiMask.png
+uv_mask_path: data/liujing_0000/textures/uv_helpers/uvmask.png
+baking_mask_path: data/liujing_0000/textures/uv_helpers/baking_mask.png
+
+blend_mode: skap_blue_detail
+primary_profile: skap_head_balanced
+detail_map_encoding: centered
+precolor_detail_strength: 0.17
+precolor_detail_signal_limit: 0.42
+enhancement_mask_blur_sigma: 10.0
+edge_softness_px: 26.0
+coverage_gamma: 0.5
+detail_weight_floor: 0.24
+hybrid_smooth_amount: 0.10
+hybrid_smooth_d: 5
+hybrid_smooth_sigma_color: 0.03
+hybrid_smooth_sigma_space: 4.0
+color_match_strength: 0.0
+color_match_blur_sigma: 19.0
+fill_reference_mix: 0.10
+fill_reference_blur_sigma: 17.0
+final_detail_strength: 0.0
+final_detail_signal_limit: 0.25
+skin_expand_px: 72
+dark_feature_luma_threshold: 0.16
+dark_feature_saturation_threshold: 0.30
+dark_feature_blur_sigma: 3.0
+fill_weight_scale: 0.45
+output_16bit: true
+
+candidate_profiles:
+  - name: skap_head_soft
+    blend_mode: softlight_like
+    precolor_detail_strength: 0.08
+    precolor_detail_signal_limit: 0.34
+    color_match_strength: 0.0
+    hybrid_smooth_amount: 0.16
+    fill_reference_mix: 0.10
+    fill_weight_scale: 0.42
+  - name: skap_head_balanced
+    blend_mode: skap_blue_detail
+    precolor_detail_strength: 0.17
+    precolor_detail_signal_limit: 0.42
+    color_match_strength: 0.0
+    hybrid_smooth_amount: 0.10
+    fill_reference_mix: 0.10
+    fill_weight_scale: 0.45
+  - name: skap_head_strong
+    blend_mode: skap_blue_detail
+    precolor_detail_strength: 0.22
+    precolor_detail_signal_limit: 0.52
+    color_match_strength: 0.0
+    hybrid_smooth_amount: 0.06
+    fill_reference_mix: 0.08
+    fill_weight_scale: 0.48

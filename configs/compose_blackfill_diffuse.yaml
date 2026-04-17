@@ -1,0 +1,7 @@
+output_root: output/stage2_blackfill_composite
+diffuse_path: data/liujing_0000/textures/diffuse_uv/diffuse.1001.png
+stitched_path: output/stage2_stitched_hdr4096/uv_stage2_stitched_raw.png
+black_threshold: 0.02
+edge_blur_sigma: 4.0
+color_match_blur_sigma: 21.0
+color_match_strength: 1.0

@@ -1,0 +1,18 @@
+input_root: output/stage2_single_camera_hdr4096
+output_root: output/stage2_stitched_hdr4096
+camera_image_stems:
+  - 364056001174_IMG
+  - 573056001168_IMG
+  - 364056001218_IMG
+  - 364056001203_IMG
+  - 424056000012_IMG
+  - 364056001084_IMG
+
+blend_mode: top2
+viewdot_power: 1.4
+detail_blur_sigma: 9.0
+detail_boost: 1.35
+highlight_boost: 0.80
+score_blur_sigma: 1.2
+fill_holes: true
+inpaint_radius: 3.0

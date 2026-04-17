@@ -1,0 +1,32 @@
+output_root: output/stage5_skap_hdr_aware_specfix
+source_label: hdr_aware_from_stage2_specfix_raw_hdr
+
+diffuse_path: output/stage2_stitched_hdr4096_specfix/uv_stage2_stitched_raw.hdr
+id_mask_path: liujing_diffuse/ID_mask.png
+source_raw_path: output/stage2_stitched_hdr4096_specfix/uv_stage2_stitched_raw.hdr
+source_filled_path: output/stage2_stitched_hdr4096_specfix/uv_stage2_stitched_raw.hdr
+source_coverage_path: output/stage2_stitched_hdr4096_specfix/uv_coverage_count.png
+
+hdr_compress_enable: true
+hdr_low_sigma: 20.0
+hdr_threshold: 0.68
+hdr_rolloff_power: 2.0
+hdr_target_white: 0.88
+
+base_dark_hole_threshold: 0.02
+base_inpaint_radius: 2.0
+base_edge_blur_sigma: 1.5
+
+guide_low_sigma: 22.0
+guide_smooth_sigma: 1.0
+guide_spot_median_ksize: 3
+guide_clip_percentile: 95.0
+guide_tanh_gain: 1.35
+guide_positive_scale: 0.12
+guide_negative_scale: 0.22
+guide_skin_weight_gamma: 1.0
+
+packed_channel: B
+detail_strength_low: 0.08
+detail_strength_mid: 0.12
+detail_strength_high: 0.16
