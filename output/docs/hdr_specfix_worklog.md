@@ -80,6 +80,55 @@ Do not continue from the older:
 
 - `output/stage2_stitched_hdr4096/uv_stage2_stitched_raw.hdr`
 
+## Final Validation Status
+
+The formal `specfix` branch has now been rerun end-to-end and revalidated after abandoning the temporary manual masking experiment.
+
+Validated pipeline:
+
+1. `src.stage2_single_camera` with `configs/stage2_single_camera_hdr4096.yaml`
+2. `src.stage2_stitch_from_single` with `configs/stage2_stitch_from_single_hdr4096_specfix.yaml`
+3. `src.build_skap_separated_inputs` with `configs/stage5_skap_hdr_aware_specfix.yaml`
+
+Validated outputs:
+
+- Stage 2 stitched HDR:
+  - `output/stage2_stitched_hdr4096_specfix/uv_stage2_stitched_raw.hdr`
+- Stage 5 base:
+  - `output/stage5_skap_hdr_aware_specfix/base_diffuse_aligned.hdr`
+  - `output/stage5_skap_hdr_aware_specfix/base_diffuse_aligned.png`
+- Stage 5 packed SKAP input:
+  - `output/stage5_skap_hdr_aware_specfix/skap_input_packed_high.hdr`
+  - `output/stage5_skap_hdr_aware_specfix/skap_input_packed_high.png`
+
+Deliverable copies:
+
+- `output/deliverables/liujing_head_stage2_stitched_specfix_raw.hdr`
+- `output/deliverables/liujing_head_stage2_stitched_specfix_raw_preview.png`
+- `output/deliverables/liujing_head_skap_specfix_base.hdr`
+- `output/deliverables/liujing_head_skap_specfix_base_preview.png`
+- `output/deliverables/liujing_head_skap_specfix_packed_high.hdr`
+- `output/deliverables/liujing_head_skap_specfix_packed_high_preview.png`
+
+## Current Recommendation
+
+Use the current Stage 5 `specfix` outputs as the project handoff baseline:
+
+- `base_diffuse_aligned` is the preferred low-frequency color base.
+- `skap_input_packed_high` is the current direct SKAP candidate.
+- Recommended SKAP channel: `B`
+
+From `output/stage5_skap_hdr_aware_specfix/channel_metrics.txt`:
+
+- `base_diffuse.B: hp_std=0.013558, corr_to_source=0.818322`
+- `high.B: hp_std=0.014535, corr_to_source=0.809611, score=0.875240`
+
+These metrics indicate that the current packed result preserves slightly stronger readable high-frequency guidance than the base while remaining close to the validated `specfix` source branch.
+
+## Retired Attempt
+
+The temporary manual skin-packed masking experiment was not adopted because it introduced unwanted facial color drift. It is not the approved branch for downstream use.
+
 ## Reproduction Commands
 
 ```powershell
